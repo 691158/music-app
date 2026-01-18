@@ -1,0 +1,473 @@
+/* ============================================
+   CSS Variables (Apple Design System)
+   ============================================ */
+:root {
+  --primary: #007AFF;
+  --primary-hover: #0051D5;
+  --text-primary: #1D1D1F;
+  --text-secondary: #86868B;
+  --text-tertiary: #AEAEB2;
+  --bg-main: rgba(255, 255, 255, 0.8);
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-playlist: rgba(242, 242, 247, 0.6);
+  --border-default: rgba(0, 0, 0, 0.1);
+  --border-active: var(--primary);
+  --spacing-base: 4px;
+  --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --shadow-button: 0 4px 14px rgba(0, 122, 255, 0.3);
+  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --blur: blur(20px);
+}
+
+/* ============================================
+   Reset & Base Styles
+   ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: linear-gradient(135deg, #F5F7FA 0%, #E8ECF1 50%, #D8E2E9 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--text-primary);
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(0, 122, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(88, 86, 214, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ============================================
+   Layout Components
+   ============================================ */
+.container {
+  background: var(--bg-main);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  max-width: 900px;
+  width: 100%;
+  padding: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* ============================================
+   Album Cover Component
+   ============================================ */
+.album-cover {
+  text-align: center;
+}
+
+.cover-image {
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cover-image:hover {
+  transform: scale(1.02);
+}
+
+.cover-image::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/><circle cx="50" cy="50" r="25" fill="rgba(255,255,255,0.2)"/></svg>');
+  opacity: 0.3;
+}
+
+.cover-image .play-icon {
+  font-size: 80px;
+  color: rgba(255, 255, 255, 0.8);
+  z-index: 1;
+}
+
+.song-info h2 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.song-info p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+/* ============================================
+   Progress Bar Component
+   ============================================ */
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.time-display {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.progress-bar-container {
+  position: relative;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 8px rgba(0, 122, 255, 0.4);
+}
+
+.progress-bar-container:hover .progress-fill {
+  height: 6px;
+  margin-top: -1px;
+}
+
+.progress-bar:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ============================================
+   Control Buttons Component
+   ============================================ */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.control-btn {
+  background: rgba(0, 0, 0, 0.04);
+  border: none;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  color: var(--text-primary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.control-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+  transform: scale(1.08);
+}
+
+.control-btn:active {
+  transform: scale(0.92);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.control-btn:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.control-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.play-pause {
+  width: 64px;
+  height: 64px;
+  background: var(--primary);
+  color: white;
+  box-shadow: var(--shadow-button);
+  border: none;
+}
+
+.play-pause:hover {
+  background: var(--primary-hover);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 122, 255, 0.4);
+}
+
+.play-pause:active {
+  transform: scale(0.96);
+}
+
+.play-pause svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* ============================================
+   Volume Control Component
+   ============================================ */
+.volume-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.volume-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.volume-bar-container {
+  flex: 1;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.volume-bar {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.volume-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 2px;
+  width: 100%;
+  transition: width 0.1s;
+  box-shadow: 0 0 6px rgba(0, 122, 255, 0.3);
+}
+
+.volume-bar-container:hover .volume-fill {
+  height: 6px;
+  margin-top: -1px;
+}
+
+.volume-bar:focus {
+  outline: 2px solid var(--primary-start);
+  outline-offset: 2px;
+}
+
+.volume-value {
+  font-size: 11px;
+  color: var(--text-secondary);
+  min-width: 40px;
+  text-align: right;
+  flex-shrink: 0;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* ============================================
+   Playlist Component
+   ============================================ */
+.playlist {
+  background: var(--bg-playlist);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-radius: 20px;
+  padding: 28px;
+  max-height: 600px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.playlist h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+
+.playlist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.playlist-item {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.playlist-item:hover {
+  transform: translateX(4px);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.playlist-item.active {
+  background: rgba(0, 122, 255, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.15);
+}
+
+.playlist-item:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.playlist-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.playlist-item-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--text-primary);
+  font-size: 16px;
+}
+
+.playlist-item-artist {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.playlist-item-duration {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+.playlist::-webkit-scrollbar {
+  width: 4px;
+}
+
+.playlist::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.playlist::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.playlist::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    gap: 32px;
+    border-radius: 20px;
+  }
+
+  .cover-image {
+    width: 240px;
+    height: 240px;
+  }
+
+  .playlist {
+    max-height: 400px;
+    padding: 24px;
+  }
+
+  .controls {
+    gap: 24px;
+  }
+  
+  .song-info h2 {
+    font-size: 24px;
+  }
+}
+
+/* ============================================
+   Loading & Error States
+   ============================================ */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 14px;
+  text-align: center;
+  padding: 10px;
+}
